@@ -57,7 +57,7 @@ export async function extractRFQ(rawText: string): Promise<RFQData> {
   }
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   if (!apiKey) {
-    throw new RFQExtractionError("Brak OPENAI_API_KEY na serwerze. Dodaj klucz do .env.local.", 500);
+    throw new RFQExtractionError("Brak OPENAI_API_KEY na serwerze. Uzupełnij zmienną środowiskową.", 500);
   }
 
   const signal = AbortSignal.timeout(20_000);

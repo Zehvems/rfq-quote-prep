@@ -13,13 +13,9 @@ W historii gita (commit `4365711`, pliki `.next/cache/...`) znajduje się connec
 ## 1. Posprzątaj repo i wypchnij zmiany
 
 ```bash
-git rm --cached tsconfig.tsbuildinfo      # plik build info nie powinien być w repo
-git add -A
-git commit -m "Redesign UI, add README and deploy docs"
+git status
 git push
 ```
-
-Opcjonalnie: `src/lib/rfq/extract.old.ts` to archiwum. Jeśli nie jest potrzebne, usuń je, bo wygląda jak martwy kod.
 
 ## 2. Migracje bazy (lokalnie, raz)
 

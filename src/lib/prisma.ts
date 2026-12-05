@@ -1,21 +1,34 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../../generated/prisma/client";
 
-const connectionString = process.env.DATABASE_URL;
-
-if (!connectionString) {
-  throw new Error("Brak zmiennej środowiskowej DATABASE_URL.");
-}
-
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
-const adapter = new PrismaPg({ connectionString });
+/**
+ * Lazily creates and caches a singleton PrismaClient so Next.js build-time module
+ * evaluation does not fail when DATABASE_URL is only supplied at runtime.
+ */
+function getPrismaClient(): PrismaClient {
+  if (globalForPrisma.prisma) {
+    return globalForPrisma.prisma;
+  }
 
-export const prisma =
-  globalForPrisma.prisma ?? new PrismaClient({ adapter });
+  const connectionString = process.env.DATABASE_URL?.trim();
+  if (!connectionString) {
+    throw new Error("Brak zmiennej środowiskowej DATABASE_URL.");
+  }
 
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
+  const adapter = new PrismaPg({ connectionString });
+  const client = new PrismaClient({ adapter });
+  globalForPrisma.prisma = client;
+  return client;
 }
+
+export const prisma = new Proxy({} as PrismaClient, {
+  get(_target, prop) {
+    const client = getPrismaClient();
+    const value = Reflect.get(client, prop, client);
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});

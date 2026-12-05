@@ -32,7 +32,6 @@
     "**/*.tsx"
   ],
   "exclude": [
-    "node_modules",
-    "src/lib/rfq/extract.old.ts"
+    "node_modules"
   ]
 }

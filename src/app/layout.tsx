@@ -4,8 +4,16 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "RFQ Quote Prep",
-  description: "Przygotowanie ofert na zapytania RFQ.",
+  title: "RFQ Quote Prep — Ekstrakcja i weryfikacja zapytań ofertowych",
+  description:
+    "Narzędzie B2B zamieniające maile RFQ w ustrukturyzowane dane do wyceny: ekstrakcja AI, human review i bramka decyzyjna.",
+  openGraph: {
+    title: "RFQ Quote Prep",
+    description:
+      "AI wyodrębnia pozycje z zapytań ofertowych, człowiek je weryfikuje i zatwierdza przed wyceną.",
+    type: "website",
+    locale: "pl_PL",
+  },
 };
 
 type RootLayoutProps = Readonly<{
