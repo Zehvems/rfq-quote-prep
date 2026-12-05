@@ -9,11 +9,11 @@ export const pageStyles = {
   brand: 'inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-slate-950',
   brandMark:
     'flex size-8 shrink-0 items-center justify-center rounded-lg bg-slate-950 text-white shadow-sm ring-1 ring-slate-900/10',
-  brandSecondary: 'font-normal text-slate-400',
+  brandSecondary: 'hidden font-normal text-slate-400 sm:inline',
   demoBadge:
     'rounded-md border border-slate-200 bg-slate-100/80 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-600',
   newInquiryLink:
-    'inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 text-xs font-semibold text-white shadow-sm ring-1 ring-inset ring-slate-950 transition-all hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900',
+    'inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-slate-900 px-3.5 text-xs font-semibold text-white shadow-sm ring-1 ring-inset ring-slate-950 transition-all hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900',
 
   main: 'mx-auto max-w-[1360px] px-4 pb-16 sm:px-8 lg:px-10',
   header: 'flex flex-col gap-1.5 pb-6 pt-8',
@@ -23,7 +23,7 @@ export const pageStyles = {
   // Przegląd procesu: AI → człowiek → decyzja (liczby z aktualnych danych)
   overview: 'mb-8 grid gap-3.5 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-stretch',
   stage:
-    'relative overflow-hidden rounded-xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_0_rgba(15,23,42,0.03),0_1px_2px_-1px_rgba(15,23,42,0.03)] transition-shadow hover:shadow-md',
+    'relative overflow-hidden rounded-xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_0_rgba(15,23,42,0.03),0_1px_2px_-1px_rgba(15,23,42,0.03)]',
   stageTop:
     'flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500',
   stageNumber:
@@ -43,7 +43,7 @@ export const pageStyles = {
   sectionTitle: 'flex items-center gap-2 text-base font-semibold tracking-tight text-slate-950',
   count:
     'inline-flex min-w-6 items-center justify-center rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-slate-700 shadow-2xs',
-  orderLabel: 'font-mono text-[11px] uppercase tracking-wider text-slate-400',
+  orderLabel: 'text-xs text-slate-500',
   list: 'space-y-3',
 
   emptyState:
@@ -60,7 +60,7 @@ export const pageStyles = {
   formIcon:
     'flex size-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-800 shadow-2xs',
   formDescription: 'mb-5 mt-2.5 text-xs leading-5 text-slate-500',
-  formTip: 'mt-5 border-t border-slate-100 pt-4 text-[11px] leading-5 text-slate-400',
+  formTip: 'mt-5 border-t border-slate-100 pt-4 text-xs leading-5 text-slate-600',
 
   footer:
     'mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 py-6 text-xs leading-5 text-slate-500',
@@ -78,7 +78,7 @@ export const cardStyles = {
   index: 'font-mono text-xs font-medium tabular-nums text-slate-400',
   company: 'truncate text-sm font-semibold tracking-tight text-slate-950',
   meta: 'mt-1 flex min-w-0 items-center gap-2 text-xs text-slate-500',
-  metaDate: 'shrink-0 font-mono text-[11px] tabular-nums text-slate-400',
+  metaDate: 'shrink-0 text-xs tabular-nums text-slate-500',
   metaSnippet: 'truncate text-slate-500',
   summaryRight: 'ml-auto flex items-center gap-4',
   body: 'border-t border-slate-200/80 bg-slate-50/60',
@@ -88,7 +88,7 @@ export const cardStyles = {
   sourceHeader:
     'flex items-center justify-between border-b border-slate-100 bg-slate-50/80 px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500',
   sourceText:
-    'max-h-80 overflow-y-auto whitespace-pre-wrap break-words bg-white px-3.5 py-3 font-mono text-xs leading-relaxed text-slate-700',
+    'max-h-80 overflow-y-auto whitespace-pre-wrap break-words bg-white px-3.5 py-3 text-sm leading-relaxed text-slate-700',
   main: 'min-w-0 space-y-3.5',
 };
 
@@ -235,8 +235,8 @@ export const formStyles = {
   form: 'space-y-4',
   labelRow: 'mb-1.5 flex items-center justify-between gap-2',
   label: 'block text-xs font-semibold text-slate-800',
-  optional: 'font-normal text-slate-400',
-  counter: 'font-mono text-[11px] tabular-nums text-slate-400',
+  optional: 'font-normal text-slate-500',
+  counter: 'text-xs tabular-nums text-slate-500',
   input:
     'block min-h-9 w-full rounded-lg border border-slate-200 bg-slate-50/40 px-3 py-1.5 text-sm text-slate-950 shadow-2xs outline-none transition-all placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:ring-2 focus:ring-slate-900/10',
   textarea:
